@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+   <h2>⚡ Employee Productivity System</h2>
+    <div class="nav-links">
+        <a href="/manager" class="active">Dashboard</a>
+        <a href="/manager/tasks">Tasks</a>
+        <a href="/manager/intelligence">Intelligence</a>
+        <a href="/manager/analytics">Analytics</a>
+        <a href="/manager/team">Team</a>
+        <a href="/registered-users">Registered Users</a>
+        <a href="/" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3 style="text-align:center;">Manager Panel</h3>
+    <a href="/manager" class="active">Dashboard</a>
+    <a href="/manager/tasks">Tasks</a>
+    <a href="/manager/analytics">Analytics</a>
+    <a href="#">Team</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- GREETING -->
+    <h2>👋 Welcome, Manager!</h2>
+    <p style="color:#ccc;">Here’s your team performance overview</p>
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card">
+            <h3>📊 Productivity</h3>
+            <h2>{{ productivity }}%</h2>
+        </div>
+
+        <div class="card">
+            <h3>✅ Completed</h3>
+            <h2>{{ completed }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>⏳ Pending</h3>
+            <h2>{{ pending }}</h2>
+        </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <h3 style="margin-top:30px;">Productivity Progress</h3>
+    <div style="background:#333; border-radius:10px; overflow:hidden; height:25px;">
+        <div style="width: {{ productivity }}%; background:#22c55e; height:100%; text-align:center;">
+            {{ productivity }}%
+        </div>
+    </div>
+
+    <!-- RECENT TASKS -->
+    <h2 style="margin-top:40px;">Recent Tasks</h2>
+
+    <table style="width:100%; border-collapse: separate; border-spacing: 0 10px; margin-top:20px;">
+        
+        <!-- HEADER -->
+        <tr style="background:#1e293b;">
+            <th style="padding:12px;">Task</th>
+            <th style="padding:12px;">Priority</th>
+            <th style="padding:12px;">Status</th>
+        </tr>
+
+        {% for task in tasks %}
+        <tr style="background:#0f172a;">
+            
+            <td style="padding:15px;">{{ task.title }}</td>
+
+            <td style="padding:15px;">
+                {% if task.priority == "High" %}
+                    <span style="color:red;">High</span>
+                {% elif task.priority == "Medium" %}
+                    <span style="color:orange;">Medium</span>
+                {% else %}
+                    <span style="color:lightgreen;">Low</span>
+                {% endif %}
+            </td>
+
+            <td style="padding:15px;">
+                {% if task.status == "Completed" %}
+                    <span style="background:green; padding:6px 12px; border-radius:8px;">Completed</span>
+                {% else %}
+                    <span style="background:red; padding:6px 12px; border-radius:8px;">Pending</span>
+                {% endif %}
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

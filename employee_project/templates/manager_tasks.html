@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Tasks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>⚡ Employee Productivity System</h2>
+    <div class="nav-links">
+        <a href="/manager">Dashboard</a>
+        <a href="/manager/tasks" class="active">Tasks</a>
+        <a href="/manager/intelligence">Intelligence</a>
+        <a href="/manager/analytics">Analytics</a>
+        <a href="/manager/team">Team</a>
+        <a href="/" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3 style="text-align:center;">Manager Panel</h3>
+    <a href="/manager">Dashboard</a>
+    <a href="/manager/tasks" class="active">Tasks</a>
+    <a href="/manager/analytics">Analytics</a>
+    <a href="/manager/team">Team</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HEADER -->
+<div style="display:flex; justify-content:space-between; align-items:center;">
+    <h1>Task Management</h1>
+
+    <a href="/manager/add-task">
+        <button style="width:150px;">+ Add Task</button>
+    </a>
+</div>
+
+<!-- FILTER -->
+<form method="GET" style="margin-top:20px;">
+    <select name="priority">
+        <option value="">All</option>
+
+        <option value="High" {% if selected_priority == "High" %}selected{% endif %}>High</option>
+        <option value="Medium" {% if selected_priority == "Medium" %}selected{% endif %}>Medium</option>
+        <option value="Low" {% if selected_priority == "Low" %}selected{% endif %}>Low</option>
+
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<!-- TABLE -->
+<table style="width:100%; border-collapse: separate; border-spacing: 0 12px; margin-top:20px;">
+
+<tr style="background:#1e293b;">
+    <th style="padding:12px;">Task</th>
+    <th style="padding:12px;">Priority</th>
+    <th style="padding:12px;">Due Date</th>
+    <th style="padding:12px;">Status</th>
+    <th style="padding:12px;">Action</th>
+</tr>
+
+{% for task in tasks %}
+<tr style="background:#0f172a; text-align:center;">
+
+    <td style="padding:15px;">{{ task.title }}</td>
+
+    <td style="padding:15px;">
+        {% if task.priority == "High" %}
+            <span style="color:red;">High</span>
+        {% elif task.priority == "Medium" %}
+            <span style="color:orange;">Medium</span>
+        {% else %}
+            <span style="color:lightgreen;">Low</span>
+        {% endif %}
+    </td>
+
+    <td style="padding:15px;">{{ task.date }}</td>
+
+    <td style="padding:15px;">
+        {% if task.status == "Completed" %}
+            <span style="background:green; padding:6px 12px; border-radius:8px;">Completed</span>
+        {% else %}
+            <span style="background:red; padding:6px 12px; border-radius:8px;">Pending</span>
+        {% endif %}
+    </td>
+
+    <td style="padding:15px;">
+
+        <!-- EDIT -->
+        <a href="/edit/{{ loop.index0 }}">
+            <button style="background:orange; width:90px;">Edit</button>
+        </a>
+
+        <br><br>
+
+        <!-- DONE / UNDO -->
+        {% if task.status == "Pending" %}
+            <a href="/update/{{ loop.index0 }}">
+                <button style="background:#22c55e; width:90px;">Done</button>
+            </a>
+        {% else %}
+            <a href="/undo/{{ loop.index0 }}">
+                <button style="background:#facc15; width:90px;">Undo</button>
+            </a>
+        {% endif %}
+
+        <br><br>
+
+        <!-- DELETE -->
+        <a href="/delete/{{ loop.index0 }}">
+            <button style="background:red; width:90px;">Delete</button>
+        </a>
+
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

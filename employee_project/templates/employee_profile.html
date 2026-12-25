@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>⚡ Employee Productivity System</h2>
+    <div class="nav-links">
+        <a href="/employee">Dashboard</a>
+        <a href="/employee/tasks">My Tasks</a>
+        <a href="/employee/profile" class="active">Profile</a>
+        <a href="/" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3 style="text-align:center;">Employee Panel</h3>
+    <a href="/employee">Dashboard</a>
+    <a href="/employee/tasks">My Tasks</a>
+    <a href="/employee/profile" class="active">Profile</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h1>👤 My Profile</h1>
+    <p style="color:#ccc;">Monitor your performance and progress</p>
+
+    <!-- PROFILE CARD -->
+    <div class="card" style="width:300px; margin-top:20px;">
+        <h3>👤 Employee Details</h3>
+
+        <p><b>Name:</b> {{ user.name }}</p>
+        <p><b>Role:</b> {{ user.role }}</p>
+        <p><b>Skill:</b> {{ user.skill }}</p>
+
+    </div>
+
+    <!-- STATS -->
+    <div style="display:flex; gap:20px; margin-top:30px;">
+
+        <div class="card" style="width:200px;">
+            <h3>Total Tasks</h3>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="card" style="width:200px;">
+            <h3>Completed</h3>
+            <h2>{{ completed }}</h2>
+        </div>
+
+    </div>
+
+    <!-- PERFORMANCE -->
+    <div class="card" style="margin-top:30px; width:420px;">
+        <h3>📊 Performance</h3>
+
+        <div style="background:#1e293b; border-radius:10px; overflow:hidden;">
+            <div style="
+                width: {{ percent }}%;
+                background:#22c55e;
+                padding:10px;
+                text-align:center;
+                color:white;
+            ">
+                {{ percent }}%
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

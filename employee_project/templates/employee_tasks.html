@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>⚡ Employee Productivity System</h2>
+    <div class="nav-links">
+        <a href="/" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3 style="text-align:center;">Employee Panel</h3>
+    <a href="/employee">Dashboard</a>
+    <a href="/employee/tasks" class="active">My Tasks</a>
+    <a href="/employee/profile">Profile</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>📋 My Tasks</h1>
+<p style="color:#ccc;">Manage and update your assigned tasks</p>
+
+<!-- ✅ EMPTY STATE + TABLE -->
+{% if tasks|length == 0 %}
+
+<p style="color:#ccc; margin-top:20px;">
+    No tasks assigned yet 🚀
+</p>
+
+{% else %}
+
+<table style="width:100%; margin-top:20px; border-collapse: separate; border-spacing: 0 10px;">
+
+<tr style="background:#1e293b;">
+    <th style="padding:12px;">Task</th>
+    <th style="padding:12px;">Priority</th>
+    <th style="padding:12px;">Status</th>
+    <th style="padding:12px;">Action</th>
+</tr>
+
+{% for i in range(tasks|length) %}
+<tr style="background:#0f172a;">
+
+    <td style="padding:15px;">{{ tasks[i].title }}</td>
+
+    <td style="padding:15px;">
+        {% if tasks[i].priority == "High" %}
+            🔥 High
+        {% elif tasks[i].priority == "Medium" %}
+            ⚡ Medium
+        {% else %}
+            🟢 Low
+        {% endif %}
+    </td>
+
+    <td style="padding:15px;">
+        {% if tasks[i].status == "Completed" %}
+            <span style="background:green; padding:6px 12px; border-radius:8px;">Completed</span>
+        {% else %}
+            <span style="background:red; padding:6px 12px; border-radius:8px;">Pending</span>
+        {% endif %}
+    </td>
+
+    <td style="padding:15px;">
+        {% if tasks[i].status != "Completed" %}
+            <a href="/employee/update/{{ i }}"
+               style="background:#22c55e; padding:8px 14px; border-radius:8px; color:white; text-decoration:none;">
+               ✔ Mark Done
+            </a>
+        {% else %}
+            <a href="/employee/undo/{{ i }}"
+               style="background:orange; padding:8px 14px; border-radius:8px; color:white; text-decoration:none;">
+               ↺ Undo
+            </a>
+        {% endif %}
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

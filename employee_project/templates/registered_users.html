@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>⚡ Employee Productivity System</h2>
+    <div class="nav-links">
+        <a href="/manager">Dashboard</a>
+        <a href="/manager/tasks">Tasks</a>
+        <a href="/manager/analytics">Analytics</a>
+        <a href="/manager/team">Team</a>
+        <a href="/registered-users" class="active">Users</a>
+        <a href="/" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3 style="text-align:center;">Manager Panel</h3>
+    <a href="/manager">Dashboard</a>
+    <a href="/manager/tasks">Tasks</a>
+    <a href="/manager/analytics">Analytics</a>
+    <a href="/manager/team">Team</a>
+    <a href="/registered-users" class="active">Users</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>👥 User Management</h1>
+<p style="color:#ccc;">View all registered users in the system</p>
+
+<!-- STATS -->
+<div class="cards" style="margin-top:20px;">
+    <div class="card">
+        <h3>Total Users</h3>
+        <h2>{{ users|length }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Managers</h3>
+        <h2>{{ users|selectattr('role','equalto','manager')|list|length }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Employees</h3>
+        <h2>{{ users|selectattr('role','equalto','employee')|list|length }}</h2>
+    </div>
+</div>
+
+<!-- TABLE -->
+<table style="width:100%; margin-top:30px; border-collapse: separate; border-spacing: 0 10px;">
+
+<tr style="background:#1e293b;">
+    <th style="padding:12px;">Name</th>
+    <th style="padding:12px;">Email</th>
+    <th style="padding:12px;">Role</th>
+    <th style="padding:12px;">Skill</th>
+</tr>
+
+{% for user in users %}
+<tr style="background:#0f172a;">
+
+    <td style="padding:15px;">{{ user.name }}</td>
+    <td style="padding:15px;">{{ user.email }}</td>
+
+    <td style="padding:15px;">
+        {% if user.role == "manager" %}
+            <span style="background:#22c55e; padding:6px 12px; border-radius:8px;">Manager</span>
+        {% else %}
+            <span style="background:#3b82f6; padding:6px 12px; border-radius:8px;">Employee</span>
+        {% endif %}
+    </td>
+
+    <td style="padding:15px;">{{ user.skill }}</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

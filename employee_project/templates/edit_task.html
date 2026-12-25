@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+
+    <h2>Edit Task</h2>
+
+    <form method="POST">
+
+        <input type="text" name="title" value="{{ task.title }}" required>
+
+        <select name="priority">
+            <option {% if task.priority=='High' %}selected{% endif %}>High</option>
+            <option {% if task.priority=='Medium' %}selected{% endif %}>Medium</option>
+            <option {% if task.priority=='Low' %}selected{% endif %}>Low</option>
+        </select>
+
+        <input type="text" name="date" value="{{ task.date }}" required>
+
+        <button type="submit">Update Task</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

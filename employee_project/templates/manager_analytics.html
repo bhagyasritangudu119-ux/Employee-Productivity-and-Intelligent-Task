@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>⚡ Employee Productivity System</h2>
+    <div class="nav-links">
+        <a href="/manager">Dashboard</a>
+        <a href="/manager/tasks">Tasks</a>
+        <a href="/manager/intelligence">Intelligence</a>
+        <a href="/manager/analytics" class="active">Analytics</a>
+        <a href="/manager/team">Team</a>
+        <a href="/" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3 style="text-align:center;">Manager Panel</h3>
+    <a href="/manager">Dashboard</a>
+    <a href="/manager/tasks">Tasks</a>
+    <a href="/manager/analytics" class="active">Analytics</a>
+    <a href="/manager/team">Team</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>📊 Analytics Dashboard</h1>
+<p style="color:#ccc;">Real-time performance insights</p>
+
+<!-- STATS -->
+<div class="cards" style="margin-top:20px;">
+    <div class="card">
+        <h3>Total Tasks</h3>
+        <h2>{{ total }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Completed</h3>
+        <h2>{{ completed }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Pending</h3>
+        <h2>{{ pending }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Productivity</h3>
+        <h2>{{ productivity }}%</h2>
+    </div>
+</div>
+
+<br>
+
+<!-- CHARTS -->
+<div style="display:flex; gap:30px; flex-wrap:wrap;">
+
+    <!-- PRIORITY CHART -->
+    <div class="card" style="width:400px;">
+        <h3>Task Priority Distribution</h3>
+        <canvas id="priorityChart"></canvas>
+    </div>
+
+    <!-- SKILL CHART -->
+    <div class="card" style="width:400px;">
+        <h3>Work Distribution by Skill</h3>
+        <canvas id="skillChart"></canvas>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+// PRIORITY CHART
+new Chart(document.getElementById("priorityChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["High", "Medium", "Low"],
+        datasets: [{
+            data: [{{ high }}, {{ medium }}, {{ low }}]
+        }]
+    }
+});
+
+// SKILL CHART
+new Chart(document.getElementById("skillChart"), {
+    type: "bar",
+    data: {
+        labels: ["Backend", "Frontend", "Database", "Testing"],
+        datasets: [{
+            label: "Tasks",
+            data: [{{ backend }}, {{ frontend }}, {{ database }}, {{ testing }}]
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>

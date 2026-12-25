@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+
+    <h2>⚡ Employee Productivity System</h2>
+    <h3 style="text-align:center;">Create Account</h3>
+
+    {% if error %}
+    <div style="color:red; text-align:center;">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="email" name="email" placeholder="Email" required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+        <select name="role" required>
+            <option value="">Select Role</option>
+            <option value="manager">Manager</option>
+            <option value="employee">Employee</option>
+        </select>
+
+        <select name="skill">
+            <option value="">Select Skill</option>
+            <option value="Backend">Backend</option>
+            <option value="Frontend">Frontend</option>
+            <option value="Database">Database</option>
+            <option value="Testing">Testing</option>
+        </select>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>
+        Already have an account? <a href="/login">Login here</a>
+    </p>
+
+</div>
+
+</body>
+</html>

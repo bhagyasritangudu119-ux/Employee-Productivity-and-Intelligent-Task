@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>⚡ Employee Productivity System</h2>
+    <div class="nav-links">
+        <a href="/manager">Dashboard</a>
+        <a href="/manager/tasks">Tasks</a>
+        <a href="/manager/intelligence">Intelligence</a>
+        <a href="/manager/analytics">Analytics</a>
+        <a href="/manager/team" class="active">Team</a>
+        <a href="/" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>Manager Panel</h3>
+    <a href="/manager">Dashboard</a>
+    <a href="/manager/tasks">Tasks</a>
+    <a href="/manager/analytics">Analytics</a>
+    <a href="/manager/team" class="active">Team</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>👥 Team Overview</h1>
+<p style="color:#ccc;">Smart employee monitoring & workload balancing</p>
+
+<br>
+
+<a href="/manager/add-employee"
+   style="background:#22c55e; padding:10px 15px; border-radius:8px; color:white; text-decoration:none;">
+   ➕ Add Team Member
+</a>
+
+<br><br>
+
+<div class="cards">
+
+{% for emp in team %}
+
+<div class="card">
+
+    <h2>{{ emp.name }}</h2>
+
+    <p><b>Skill:</b> {{ emp.skill }}</p>
+    <p><b>Status:</b> {{ emp.availability }}</p>
+    <p><b>Workload:</b> {{ emp.workload }} task(s)</p>
+
+    <!-- STATUS COLOR -->
+    {% if emp.availability == "Available" %}
+        <p style="color:#22c55e;">● Available</p>
+    {% else %}
+        <p style="color:red;">● Busy</p>
+    {% endif %}
+
+    <!-- ASSIGNED TASKS -->
+    {% if emp.assigned_tasks and emp.assigned_tasks|length > 0 %}
+        <ul>
+            {% for t in emp.assigned_tasks %}
+                <li>{{ t.title }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="color:#aaa;">🚫 No tasks assigned</p>
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

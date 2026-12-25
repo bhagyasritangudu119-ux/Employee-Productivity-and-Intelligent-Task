@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>⚡ Employee Productivity System</h2>
+    <div class="nav-links">
+        <a href="/" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3 style="text-align:center;">Employee Panel</h3>
+    <a href="/employee" class="active">Dashboard</a>
+    <a href="/employee/tasks">My Tasks</a>
+    <a href="/employee/profile">Profile</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h1>👋 Welcome Employee</h1>
+    <p style="color:#ccc;">Track your tasks and performance</p>
+
+    <!-- ✅ STATS -->
+    <div class="cards" style="margin-top:20px;">
+        <div class="card">
+            <h3>✅ Completed</h3>
+            <h2>{{ tasks | selectattr("status","equalto","Completed") | list | length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>⏳ Pending</h3>
+            <h2>{{ tasks | selectattr("status","equalto","Pending") | list | length }}</h2>
+        </div>
+    </div>
+
+    <!-- 📊 TASK SUMMARY -->
+    <h2 style="margin-top:30px;">📊 Task Summary</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Tasks</h3>
+            <h2>{{ tasks | length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>🔥 High Priority</h3>
+            <h2>{{ tasks | selectattr("priority","equalto","High") | list | length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>🟡 Medium</h3>
+            <h2>{{ tasks | selectattr("priority","equalto","Medium") | list | length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>🟢 Low</h3>
+            <h2>{{ tasks | selectattr("priority","equalto","Low") | list | length }}</h2>
+        </div>
+
+    </div>
+
+    <!-- 📈 PROGRESS -->
+    <h2 style="margin-top:30px;">📈 Progress</h2>
+
+    {% set completed = tasks | selectattr("status","equalto","Completed") | list | length %}
+    {% set total = tasks | length %}
+
+    {% if total > 0 %}
+        {% set percent = (completed / total * 100) | int %}
+    {% else %}
+        {% set percent = 0 %}
+    {% endif %}
+
+    <div style="background:#333; border-radius:10px; overflow:hidden; height:25px; margin-top:15px;">
+        <div style="width: {{ percent }}%; background:#22c55e; height:100%; text-align:center;">
+            {{ percent }}%
+        </div>
+    </div>
+
+    <!-- 💬 FEEDBACK -->
+    <div style="margin-top:20px;">
+        <h3>📊 Performance Feedback</h3>
+
+        {% if percent >= 80 %}
+            <p style="color:lightgreen;">Excellent work! 🚀 Keep it up!</p>
+        {% elif percent >= 50 %}
+            <p style="color:orange;">Good progress 👍 You can improve more.</p>
+        {% else %}
+            <p style="color:red;">You have many pending tasks ⚠ Try to complete them.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

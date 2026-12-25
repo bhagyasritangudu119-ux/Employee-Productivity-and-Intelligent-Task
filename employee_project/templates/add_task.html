@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+
+    <h2 style="text-align:center;">Add New Task</h2>
+
+    <form method="POST">
+
+        <input type="text" name="title" placeholder="Task Title" required>
+
+        <label>Priority</label>
+        <select name="priority" required>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <input type="text" name="date" placeholder="Due Date (e.g. 30-Apr)" required>
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

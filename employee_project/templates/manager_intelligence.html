@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>⚡ Employee Productivity System</h2>
+    <div class="nav-links">
+        <a href="/manager">Dashboard</a>
+        <a href="/manager/tasks">Tasks</a>
+        <a href="/manager/intelligence" class="active">Intelligence</a>
+        <a href="/manager/analytics">Analytics</a>
+        <a href="/manager/team">Team</a>
+        <a href="/" class="logout">Logout</a>
+    </div>
+</div>
+
+<div class="sidebar">
+    <h3>Manager Panel</h3>
+    <a href="/manager">Dashboard</a>
+    <a href="/manager/tasks">Tasks</a>
+    <a href="/manager/intelligence" class="active">Intelligence</a>
+    <a href="/manager/analytics">Analytics</a>
+    <a href="/manager/team">Team</a>
+</div>
+
+<div class="main">
+
+<h1>🧠 Task Intelligent Center</h1>
+
+<!-- SELECT TASK -->
+<form method="GET">
+    <label>Select Task</label>
+    <select name="task_index" onchange="this.form.submit()">
+        {% for t in tasks %}
+        <option value="{{ loop.index0 }}" {% if loop.index0 == selected_index %}selected{% endif %}>
+            {{ t.title }}
+        </option>
+        {% endfor %}
+    </select>
+</form>
+
+<br>
+
+<div class="cards">
+
+    <!-- LEFT -->
+    <div class="card">
+        <h2>{{ task.title }}</h2>
+
+        <p>👤 Assigned: {{ task.assigned }}</p>
+        <p>📅 {{ task.date }} | {{ task.priority }}</p>
+
+        <form method="POST">
+
+            <label>Select Employee</label>
+            <select name="employee">
+
+                <!-- FIXED VALUE -->
+                <option value="AI">AI Suggestion</option>
+
+                {% for emp in employees %}
+                <option value="{{ emp.name }}">
+                    {{ emp.name }} ({{ emp.skill }})
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+            <button type="submit">Assign Task</button>
+
+        </form>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="card">
+        <h2>🤖 AI Suggestion</h2>
+
+        <p><b>{{ suggested.name }}</b></p>
+        <p>Skill: {{ suggested.skill }}</p>
+        <p>Status: {{ suggested.availability }}</p>
+
+        <p>Confidence</p>
+        <div style="background:#333; border-radius:10px;">
+            <div style="width:{{ confidence }}%; background:#22c55e; padding:5px; border-radius:10px;">
+                {{ confidence }}%
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>
